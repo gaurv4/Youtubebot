@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: utubeitbot
+    runtime: python
+    plan: free
+    buildCommand: apt-get update && apt-get install -y ffmpeg && pip install -r requirements.txt
+    startCommand: python -m bot
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: CLIENT_SECRET
+        sync: false
+      - key: OAUTH_REDIRECT_URI
+        sync: false
+      - key: OAUTH_ENCRYPTION_KEY
+        sync: false
+      - key: DB_URL
+        sync: false
+      - key: DB_NAME
+        value: Utubeitbot
+      - key: BOT_OWNER
+        sync: false
+      - key: BOT_OWNER_NAME
+        sync: false
+      - key: PROJECT_CHANNEL_LINK
+        sync: false
+      - key: SUPPORT_CHAT_LINK
+        sync: false
+      - key: HLS_MAX_MB
+        value: "500"
+      - key: HLS_TIMEOUT_SECONDS
+        value: "7200"
+      - key: AUTH_USERS
+        sync: false
+      - key: UPLOAD_MODE
+        value: private
+      - key: DAILY_UPLOAD_LIMIT
+        value: "6"
